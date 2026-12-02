@@ -12,6 +12,7 @@ import {
 } from "@utils/index.js";
 import { KeyAssetDataObject, VisitorData } from "../types/index.js";
 import { sseManager } from "../utils/sseManager.js";
+import { describeError } from "../utils/errorHandler.js";
 import { toasts } from "@shared/copy/toasts.js";
 import { isRoomReady } from "@shared/themes.js";
 
@@ -97,11 +98,7 @@ export const handleTeleport = async (req: Request, res: Response) => {
           visitorData: completedSession,
         });
       } catch (error) {
-        console.error("FINAL TELEPORT FAILED", {
-          profileId: credentials.profileId,
-          visitorId: credentials.visitorId,
-          error,
-        });
+        console.error(JSON.stringify({ message: "FINAL TELEPORT FAILED", error: describeError(error) }));
 
         return res.json({
           success: false,

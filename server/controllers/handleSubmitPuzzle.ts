@@ -22,6 +22,7 @@ import {
   moveVisitorToAsset,
 } from "@utils/index.js";
 import { sseManager } from "../utils/sseManager.js";
+import { describeError } from "../utils/errorHandler.js";
 import { toasts } from "@shared/copy/toasts.js";
 import { getFinalPuzzleNumber, isRoomReady } from "@shared/themes.js";
 import type { ThemePuzzleReward } from "@shared/themes.js";
@@ -634,7 +635,7 @@ export const handleSubmitPuzzle = async (req: Request, res: Response) => {
           shouldTeleportVisitor: false,
         });
       } catch (err) {
-        console.warn(`Walk to "${padUniqueName}" failed`, err);
+        console.warn(JSON.stringify({ message: `Walk to "${padUniqueName}" failed`, error: describeError(err) }));
       }
     }
 
@@ -805,7 +806,7 @@ export const handleSubmitPuzzle = async (req: Request, res: Response) => {
       try {
         await moveVisitorToAsset(credentials, teleport);
       } catch (err) {
-        console.warn(`moveVisitorToAsset to "${teleport}" failed`, err);
+        console.warn(JSON.stringify({ message: `moveVisitorToAsset to "${teleport}" failed`, error: describeError(err) }));
       }
     }
 

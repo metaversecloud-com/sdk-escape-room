@@ -1,4 +1,5 @@
 import { VisitorInterface } from "@rtsdk/topia";
+import { describeError } from "./errorHandler.js";
 
 interface FireToastArgs {
   visitor: VisitorInterface;
@@ -15,6 +16,6 @@ interface FireToastArgs {
  */
 export const fireToast = async ({ visitor, groupId, title, text }: FireToastArgs): Promise<void> => {
   await visitor.fireToast({ title, text }).catch((err) => {
-    console.error(`Failed to fire toast "${title}":`, err);
+    console.error(JSON.stringify({ message: `Failed to fire toast "${title}"`, error: describeError(err) }));
   });
 };
