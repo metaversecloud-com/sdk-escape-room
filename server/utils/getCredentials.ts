@@ -4,7 +4,8 @@ import { errorHandler } from "./errorHandler.js";
 export const getCredentials = (query: any): Credentials => {
   try {
     const requiredFields = ["interactiveNonce", "interactivePublicKey", "urlSlug", "visitorId"];
-    const missingFields = requiredFields.filter((variable) => !query[variable]);
+    // Some Stride launches send the literal string "undefined" for urlSlug; no API call can succeed with it.
+    const missingFields = requiredFields.filter((variable) => !query[variable] || query[variable] === "undefined");
     if (missingFields.length > 0) {
       throw new Error(`Missing required parameters: ${missingFields.join(", ")}`);
     }

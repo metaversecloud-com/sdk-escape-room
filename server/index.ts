@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import router from "./routes.js";
 import path from "path";
 import { cleanReturnPayload } from "@utils/cleanReturnPayload.js";
+import { describeError } from "@utils/errorHandler.js";
 import { fileURLToPath } from "url";
 
 dotenv.config({ path: "../.env" });
@@ -72,7 +73,7 @@ if (process.env.NODE_ENV === "development") {
 // @rtsdk/topia registers its own handler that calls process.exit(1) when it's imported: remove it first.
 process.removeAllListeners("unhandledRejection");
 process.on("unhandledRejection", (reason, promise) => {
-  console.error("Unhandled Rejection:", reason);
+  console.error(JSON.stringify({ message: "Unhandled Rejection", error: describeError(reason) }));
 });
 
 process.on("uncaughtException", (error) => {
